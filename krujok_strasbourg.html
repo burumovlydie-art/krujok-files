@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KRUJOK Strasbourg</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --rouge-pastel:#e8a0a0;
+  --rouge-vif:#c94040;
+  --rouge-doux:#f2c4c4;
+  --bleu-pastel:#a8bfdc;
+  --bleu-doux:#d6e4f0;
+  --bleu-profond:#2c4a72;
+  --bleu-moyen:#3d6499;
+  --blanc-casse:#fdfaf8;
+  --creme:#f9f4ef;
+  --creme2:#f5ede5;
+  --texte:#2a2019;
+  --texte-doux:#5a4e44;
+}
+body{font-family:'Nunito',sans-serif;background:var(--blanc-casse);color:var(--texte);overflow-x:hidden}
+html{scroll-behavior:smooth}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(253,250,248,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(200,180,170,0.25);display:flex;align-items:center;justify-content:space-between;padding:0 6%;height:62px}
+.nav-logo{font-family:'Cormorant Garamond',serif;color:var(--bleu-profond);font-size:1.4rem;font-weight:700;letter-spacing:3px;display:flex;align-items:center;gap:0.5rem}
+.nav-logo .dot{width:7px;height:7px;border-radius:50%;background:var(--rouge-vif);display:inline-block}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{color:var(--texte-doux);text-decoration:none;font-size:0.82rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;transition:color 0.2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1.5px;background:var(--rouge-pastel);transform:scaleX(0);transition:transform 0.25s}
+.nav-links a:hover{color:var(--rouge-vif)}
+.nav-links a:hover::after{transform:scaleX(1)}
+
+.hero{min-height:100vh;background:linear-gradient(135deg,var(--creme) 0%,var(--bleu-doux) 50%,var(--rouge-doux) 100%);display:flex;align-items:center;position:relative;overflow:hidden;padding-top:62px}
+.hero-deco{position:absolute;inset:0;pointer-events:none}
+.hero-circle1{position:absolute;right:-150px;top:-100px;width:500px;height:500px;border-radius:50%;background:rgba(232,160,160,0.18);border:1px solid rgba(232,160,160,0.3)}
+.hero-circle2{position:absolute;left:-100px;bottom:-150px;width:400px;height:400px;border-radius:50%;background:rgba(168,191,220,0.2);border:1px solid rgba(168,191,220,0.3)}
+.hero-dots{position:absolute;top:20%;right:15%;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.hero-dots span{width:5px;height:5px;border-radius:50%;background:rgba(44,74,114,0.2);display:block}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;max-width:1200px;margin:0 auto;width:100%;padding:4rem 6%;gap:4rem;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,0.7);border:1px solid rgba(200,180,170,0.4);color:var(--texte-doux);padding:0.4rem 1rem;border-radius:2rem;font-size:0.73rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:1.5rem;font-weight:600;backdrop-filter:blur(4px)}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.2rem,6vw,5rem);color:var(--bleu-profond);line-height:1;font-weight:700;margin-bottom:0.5rem}
+.hero h1 em{color:var(--rouge-vif);font-style:italic}
+.hero-ru{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--texte-doux);margin-bottom:1.2rem;letter-spacing:1px}
+.hero-desc{color:var(--texte-doux);font-size:0.97rem;line-height:1.85;max-width:420px;margin-bottom:2rem;font-weight:400}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-rose{display:inline-block;background:var(--rouge-vif);color:#fff;padding:0.85rem 2rem;border-radius:3rem;text-decoration:none;font-weight:600;font-size:0.88rem;letter-spacing:0.5px;transition:all 0.25s;box-shadow:0 6px 24px rgba(201,64,64,0.25)}
+.btn-rose:hover{background:#b03535;transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,64,64,0.3)}
+.btn-contour{display:inline-block;background:transparent;color:var(--bleu-profond);padding:0.85rem 2rem;border-radius:3rem;text-decoration:none;font-weight:600;font-size:0.88rem;letter-spacing:0.5px;transition:all 0.25s;border:1.5px solid var(--bleu-pastel)}
+.btn-contour:hover{background:var(--bleu-doux);border-color:var(--bleu-moyen)}
+.hero-card{background:rgba(255,255,255,0.75);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.8);border-radius:1.5rem;padding:2rem;box-shadow:0 20px 60px rgba(44,74,114,0.1)}
+.hero-card-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--bleu-profond);margin-bottom:1.25rem;display:flex;align-items:center;gap:0.5rem}
+.activity-list{display:flex;flex-direction:column;gap:0.7rem}
+.activity-item{display:flex;align-items:center;gap:0.9rem;padding:0.65rem 0.9rem;border-radius:0.75rem;background:rgba(255,255,255,0.6);border:1px solid rgba(200,180,170,0.2);transition:background 0.2s}
+.activity-item:hover{background:rgba(255,255,255,0.9)}
+.act-icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0}
+.act-text{font-size:0.87rem;color:var(--texte-doux);font-weight:500}
+
+section{padding:5rem 6%}
+.section-inner{max-width:1100px;margin:0 auto}
+.pill-label{display:inline-block;background:var(--rouge-doux);color:var(--rouge-vif);font-size:0.7rem;letter-spacing:2.5px;text-transform:uppercase;padding:0.3rem 1rem;border-radius:2rem;font-weight:700;margin-bottom:1rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--bleu-profond);line-height:1.15;margin-bottom:0.5rem}
+.section-title em{color:var(--rouge-vif);font-style:italic}
+.subtitle{color:var(--texte-doux);font-size:0.96rem;line-height:1.8;max-width:580px}
+
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:3rem}
+.about-text p{color:var(--texte-doux);line-height:1.85;margin-bottom:1rem;font-size:0.95rem}
+.about-text p strong{color:var(--bleu-profond)}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-top:1.5rem}
+.value-card{background:var(--creme);border-radius:1rem;padding:1rem 1.1rem;border:1px solid rgba(200,180,170,0.3)}
+.value-icon{font-size:1.1rem;margin-bottom:0.3rem}
+.value-title{font-size:0.82rem;font-weight:700;color:var(--bleu-profond);margin-bottom:0.2rem}
+.value-desc{font-size:0.78rem;color:#888;line-height:1.5}
+.about-visual{position:relative}
+.about-img{width:100%;border-radius:1.5rem;aspect-ratio:4/5;object-fit:cover;display:block}
+.about-badge-float{position:absolute;bottom:1.5rem;left:-2rem;background:#fff;border-radius:1rem;padding:1rem 1.25rem;box-shadow:0 8px 32px rgba(44,74,114,0.12);border:1px solid rgba(200,180,170,0.2);display:flex;align-items:center;gap:0.75rem}
+.abf-icon{width:40px;height:40px;border-radius:50%;background:var(--rouge-doux);display:flex;align-items:center;justify-content:center;font-size:1rem}
+.abf-text{font-size:0.8rem;color:var(--texte-doux);font-weight:600}
+.abf-sub{font-size:0.72rem;color:#aaa}
+
+.events{background:var(--creme)}
+.events-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem}
+.events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.event-card{background:#fff;border-radius:1.25rem;overflow:hidden;transition:transform 0.25s,box-shadow 0.25s;border:1px solid rgba(200,180,170,0.15)}
+.event-card:hover{transform:translateY(-5px);box-shadow:0 16px 48px rgba(44,74,114,0.1)}
+.event-img-wrap{position:relative;height:160px;overflow:hidden}
+.event-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s}
+.event-card:hover .event-img{transform:scale(1.05)}
+.event-tag{position:absolute;top:0.75rem;left:0.75rem;background:rgba(255,255,255,0.9);color:var(--bleu-profond);font-size:0.65rem;letter-spacing:1.5px;text-transform:uppercase;padding:0.25rem 0.65rem;border-radius:2rem;font-weight:700}
+.event-body{padding:1.1rem 1.25rem 1.4rem}
+.event-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--bleu-profond);margin-bottom:0.35rem}
+.event-desc{font-size:0.83rem;color:#888;line-height:1.65}
+.event-card.special{background:linear-gradient(135deg,var(--bleu-profond),var(--bleu-moyen));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;gap:0.75rem;min-height:280px}
+.event-card.special .event-title{color:#fff;font-size:1.3rem}
+.event-card.special .event-desc{color:rgba(255,255,255,0.65)}
+
+.bureau{background:#fff}
+.bureau-note{background:var(--creme2);border-left:3px solid var(--rouge-pastel);border-radius:0 0.75rem 0.75rem 0;padding:1rem 1.25rem;margin-bottom:2.5rem;font-size:0.88rem;color:var(--texte-doux);line-height:1.7}
+.bureau-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.bureau-card{background:var(--creme);border-radius:1rem;padding:1.25rem;text-align:center;border:1px solid rgba(200,180,170,0.2);transition:border-color 0.2s}
+.bureau-card:hover{border-color:var(--rouge-pastel)}
+.bureau-avatar{width:52px;height:52px;border-radius:50%;margin:0 auto 0.75rem;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:#fff}
+.bureau-role{font-size:0.67rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--rouge-vif);font-weight:700;margin-bottom:0.3rem}
+.bureau-name{font-size:0.88rem;color:var(--bleu-profond);font-weight:600}
+
+.join{background:linear-gradient(135deg,var(--bleu-doux) 0%,var(--rouge-doux) 100%)}
+.join-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.join-left .section-title{margin-bottom:1rem}
+.join-left p{color:var(--texte-doux);line-height:1.85;font-size:0.95rem;margin-bottom:1rem}
+.join-perks{display:flex;flex-direction:column;gap:0.65rem;margin-top:1.5rem}
+.perk{display:flex;align-items:center;gap:0.75rem;font-size:0.88rem;color:var(--texte-doux);font-weight:500}
+.perk-dot{width:8px;height:8px;border-radius:50%;background:var(--rouge-vif);flex-shrink:0}
+.join-form-wrap{background:rgba(255,255,255,0.8);backdrop-filter:blur(12px);border-radius:1.5rem;padding:2.25rem;border:1px solid rgba(255,255,255,0.9);box-shadow:0 10px 40px rgba(44,74,114,0.08)}
+.form-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--bleu-profond);margin-bottom:1.5rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.75rem}
+.fg{display:flex;flex-direction:column;gap:0.3rem;margin-bottom:0.75rem}
+.fg label{font-size:0.73rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--texte-doux);font-weight:700}
+.fg input,.fg textarea,.fg select{background:rgba(255,255,255,0.8);border:1.5px solid rgba(200,180,170,0.4);border-radius:0.65rem;padding:0.7rem 0.9rem;color:var(--texte);font-size:0.9rem;font-family:'Nunito',sans-serif;transition:border-color 0.2s;outline:none}
+.fg input::placeholder,.fg textarea::placeholder{color:#bbb}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--bleu-pastel);background:#fff}
+.fg textarea{resize:vertical;min-height:85px}
+.btn-send{width:100%;background:var(--rouge-vif);color:#fff;border:none;padding:0.95rem;border-radius:3rem;font-size:0.9rem;font-weight:700;letter-spacing:0.5px;cursor:pointer;transition:all 0.25s;font-family:'Nunito',sans-serif;box-shadow:0 6px 20px rgba(201,64,64,0.25)}
+.btn-send:hover{background:#b03535;transform:translateY(-2px)}
+.success{display:none;background:rgba(168,220,168,0.3);border:1.5px solid rgba(80,180,80,0.4);color:#2d6b2d;padding:0.9rem 1rem;border-radius:0.75rem;text-align:center;margin-top:0.75rem;font-size:0.87rem;font-weight:600}
+
+.contact{background:var(--blanc-casse)}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.contact-items{display:flex;flex-direction:column;gap:1.25rem;margin-top:1.5rem}
+.ci{display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.25rem;background:#fff;border-radius:1rem;border:1px solid rgba(200,180,170,0.2);transition:border-color 0.2s}
+.ci:hover{border-color:var(--rouge-pastel)}
+.ci-bubble{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.ci-lbl{font-size:0.7rem;letter-spacing:1.5px;text-transform:uppercase;color:#aaa;font-weight:700;margin-bottom:0.2rem}
+.ci-val{font-size:0.92rem;color:var(--bleu-profond);font-weight:600}
+.ci-val a{color:var(--bleu-profond);text-decoration:none}
+.ci-val a:hover{color:var(--rouge-vif)}
+.ci-note{font-size:0.75rem;color:#bbb;margin-top:0.15rem}
+.contact-map{border-radius:1.5rem;overflow:hidden;border:1px solid rgba(200,180,170,0.2)}
+.contact-map img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.img-credit{font-size:0.68rem;color:#ccc;text-align:right;margin-top:0.4rem}
+.assoc-info{background:var(--creme2);border-radius:1rem;padding:1.25rem;margin-top:1.5rem;border:1px solid rgba(200,180,170,0.25)}
+.assoc-info-title{font-size:0.75rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--rouge-vif);font-weight:700;margin-bottom:0.75rem}
+.assoc-row{display:flex;justify-content:space-between;font-size:0.82rem;padding:0.35rem 0;border-bottom:1px solid rgba(200,180,170,0.2);color:var(--texte-doux)}
+.assoc-row:last-child{border-bottom:none}
+.assoc-row span{color:var(--bleu-profond);font-weight:600}
+
+footer{background:var(--bleu-profond);color:rgba(255,255,255,0.55);text-align:center;padding:2.5rem 6%}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:#fff;letter-spacing:3px;margin-bottom:0.5rem}
+.footer-tagline{font-style:italic;font-size:0.88rem;margin-bottom:1rem}
+footer p{font-size:0.78rem}
+
+@media(max-width:900px){
+  .hero-inner,.about-grid,.join-inner,.contact-inner{grid-template-columns:1fr}
+  .events-grid{grid-template-columns:repeat(2,1fr)}
+  .bureau-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+  .about-badge-float{left:0;bottom:-2rem}
+}
+@media(max-width:600px){
+  .events-grid,.bureau-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">KRUJOK <div class="dot"></div></div>
+  <div class="nav-links">
+    <a href="#about">L'association</a>
+    <a href="#events">Activités</a>
+    <a href="#bureau">Bureau</a>
+    <a href="#join">Adhérer</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-deco">
+    <div class="hero-circle1"></div>
+    <div class="hero-circle2"></div>
+    <div class="hero-dots">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">🎓 Association étudiante · Université de Strasbourg</div>
+      <h1>KRUJOK<br><em>Strasbourg</em></h1>
+      <div class="hero-ru">Кружок — Cercle culturel franco-russophone</div>
+      <p class="hero-desc">Un espace chaleureux où étudiants francophones et russophones se retrouvent pour partager la langue, la culture et l'amitié — à deux pas de la cathédrale de Strasbourg.</p>
+      <div class="hero-btns">
+        <a href="#join" class="btn-rose">Rejoindre le cercle ✦</a>
+        <a href="#about" class="btn-contour">Découvrir</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-title">✨ Nos activités</div>
+      <div class="activity-list">
+        <div class="activity-item"><div class="act-icon" style="background:var(--rouge-doux)">☕</div><div class="act-text">Cafés linguistiques russe / français</div></div>
+        <div class="activity-item"><div class="act-icon" style="background:var(--bleu-doux)">🎬</div><div class="act-text">Projections de cinéma russe</div></div>
+        <div class="activity-item"><div class="act-icon" style="background:#e8f5e9">🍽️</div><div class="act-text">Ateliers cuisine et culture slave</div></div>
+        <div class="activity-item"><div class="act-icon" style="background:#fff8e1">🎉</div><div class="act-text">Événements culturels & artistiques</div></div>
+        <div class="activity-item"><div class="act-icon" style="background:var(--creme2)">🤝</div><div class="act-text">Accueil des nouveaux étudiants</div></div>
+        <div class="activity-item"><div class="act-icon" style="background:#fce4ec">🏙️</div><div class="act-text">Sorties découverte à Strasbourg</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUI SOMMES-NOUS -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="pill-label">Qui sommes-nous ?</div>
+    <h2 class="section-title">Un <em>cercle</em> ouvert<br>à toutes et tous</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p><strong>KRUJOK</strong> (кружок) signifie <em>cercle</em> en russe — groupe, communauté, rassemblement. Notre association, fondée à l'Université de Strasbourg, est régie par la loi du 1er juillet 1901.</p>
+        <p>Notre objectif ? Promouvoir les <strong>échanges culturels et linguistiques</strong> entre étudiants francophones et russophones, à travers des rencontres conviviales, des événements artistiques et des sorties enrichissantes.</p>
+        <p>Que tu parles déjà russe couramment, que tu débarques tout juste à Strasbourg, ou que tu sois simplement curieux·se du monde russophone — tu as ta place ici. Notre association est <strong>ouverte à tous</strong>, sans prérequis.</p>
+        <div class="values">
+          <div class="value-card"><div class="value-icon">🌍</div><div class="value-title">Échanges culturels</div><div class="value-desc">Francophone, russophone ou simplement curieux</div></div>
+          <div class="value-card"><div class="value-icon">💬</div><div class="value-title">Pratique des langues</div><div class="value-desc">Russe et français dans un cadre bienveillant</div></div>
+          <div class="value-card"><div class="value-icon">🏛️</div><div class="value-title">Ancrage à l'Unistra</div><div class="value-desc">Département d'études slaves, Bât. 4</div></div>
+          <div class="value-card"><div class="value-icon">💛</div><div class="value-title">Convivialité</div><div class="value-desc">Un espace chaleureux et bienveillant</div></div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <img class="about-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Strasbourg_Cathedrale_Notre_Dame_Flickr.jpg/1280px-Strasbourg_Cathedrale_Notre_Dame_Flickr.jpg" alt="Cathédrale Notre-Dame de Strasbourg"/>
+        <div class="about-badge-float">
+          <div class="abf-icon">🇷🇺🇫🇷</div>
+          <div><div class="abf-text">Relancée en 2026</div><div class="abf-sub">Loi 1901 · Unistra</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉVÉNEMENTS -->
+<section class="events" id="events">
+  <div class="section-inner">
+    <div class="events-header">
+      <div>
+        <div class="pill-label">Ce qu'on fait ensemble</div>
+        <h2 class="section-title">Nos <em>activités</em></h2>
+      </div>
+      <p class="subtitle" style="max-width:340px;font-size:0.87rem">Tirées directement de nos statuts : des cafés linguistiques, des événements culturels, et bien plus encore.</p>
+    </div>
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-img-wrap">
+          <img class="event-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Strasbourg_-_Place_Kleber_-_panoramio.jpg/1280px-Strasbourg_-_Place_Kleber_-_panoramio.jpg" alt="Soirée de rentrée"/>
+          <div class="event-tag">Social</div>
+        </div>
+        <div class="event-body">
+          <div class="event-title">Soirée de rentrée 🎉</div>
+          <div class="event-desc">Premier grand rendez-vous de l'année pour rencontrer tous les membres, anciens et nouveaux, dans une ambiance festive et décontractée.</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-img-wrap" style="background:var(--creme2);display:flex;align-items:center;justify-content:center;font-size:4rem">☕</div>
+        <div class="event-body">
+          <div class="event-title">Café linguistique ☕</div>
+          <div class="event-desc">Notre activité phare ! Conversations libres en russe et en français autour d'un café. Tous niveaux bienvenus, du débutant au bilingue.</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-img-wrap">
+          <img class="event-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Varenyky_%28Ukrainian_dumplings%29_%28cropped%29.jpg/1280px-Varenyky_%28Ukrainian_dumplings%29_%28cropped%29.jpg" alt="Cuisine slave"/>
+          <div class="event-tag">Atelier</div>
+        </div>
+        <div class="event-body">
+          <div class="event-title">Cuisine slave 🍽️</div>
+          <div class="event-desc">Varenyki, bortsch, blinis… On cuisine ensemble des recettes traditionnelles slaves. Un voyage culinaire et une bonne excuse pour se retrouver !</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-img-wrap" style="background:linear-gradient(135deg,#1a1a2e,#16213e);display:flex;align-items:center;justify-content:center;font-size:4rem">🎬</div>
+        <div class="event-body">
+          <div class="event-title">Cinéma russe 🎬</div>
+          <div class="event-desc">Projection de films russes suivie d'une discussion ouverte. Une façon douce et immersive de découvrir la culture et la langue russes.</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-img-wrap">
+          <img class="event-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Strasbourg_-_March%C3%A9_de_No%C3%ABl_2013_%281%29.jpg/1280px-Strasbourg_-_March%C3%A9_de_No%C3%ABl_2013_%281%29.jpg" alt="Sortie Strasbourg"/>
+          <div class="event-tag">Sortie</div>
+        </div>
+        <div class="event-body">
+          <div class="event-title">Sorties à Strasbourg 🏙️</div>
+          <div class="event-desc">Marchés, musées, quartiers historiques… On explore ensemble cette magnifique ville et on accueille les nouveaux étudiants qui découvrent l'Alsace.</div>
+        </div>
+      </div>
+      <div class="event-card special">
+        <div style="font-size:2rem">✦</div>
+        <div class="event-title">D'autres surprises arrivent…</div>
+        <div class="event-desc">Notre programme se construit avec toi ! Tes idées sont les bienvenues. Rejoins-nous pour façonner l'association ensemble.</div>
+        <a href="#join" class="btn-rose" style="margin-top:0.5rem;font-size:0.82rem;padding:0.65rem 1.5rem">Je participe !</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUREAU -->
+<section class="bureau" id="bureau">
+  <div class="section-inner">
+    <div class="pill-label">Gouvernance</div>
+    <h2 class="section-title">Notre <em>bureau</em> 2026</h2>
+    <div class="bureau-note">Le bureau a été élu lors de l'assemblée générale constitutive du <strong>8 avril 2026</strong> à Strasbourg, conformément aux statuts de l'association. L'association est dirigée par un conseil de 8 membres, élus pour 1 an.</div>
+    <div class="bureau-grid">
+      <div class="bureau-card"><div class="bureau-avatar" style="background:var(--rouge-vif)">LB</div><div class="bureau-role">Présidente</div><div class="bureau-name">Lydie Burumov</div></div>
+      <div class="bureau-card"><div class="bureau-avatar" style="background:var(--bleu-moyen)">MS</div><div class="bureau-role">Vice-présidente</div><div class="bureau-name">Maria Shanina</div></div>
+      <div class="bureau-card"><div class="bureau-avatar" style="background:#7b9e6b">LC</div><div class="bureau-role">Trésorière</div><div class="bureau-name">Lilly Crambert</div></div>
+      <div class="bureau-card"><div class="bureau-avatar" style="background:#9b6b9e">HC</div><div class="bureau-role">Secrétaire</div><div class="bureau-name">Halyna Chtchoukina</div></div>
+      <div class="bureau-card"><div class="bureau-avatar" style="background:#c47a3a">EE</div><div class="bureau-role">Communication</div><div class="bureau-name">Emin Edusiltanov</div></div>
+      <div class="bureau-card"><div class="bureau-avatar" style="background:#c46a7a">AH</div><div class="bureau-role">Événements</div><div class="bureau-name">Axelle Herpe</div></div>
+      <div class="bureau-card"><div class="bureau-avatar" style="background:#5a8a9e">AH</div><div class="bureau-role">Partenariats</div><div class="bureau-name">Anastasia Hornecker</div></div>
+      <div class="bureau-card"><div class="bureau-avatar" style="background:#7a8a5e">JL</div><div class="bureau-role">Logistique</div><div class="bureau-name">Julie Laurent</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ADHÉRER -->
+<section class="join" id="join">
+  <div class="section-inner">
+    <div class="join-inner">
+      <div class="join-left">
+        <div class="pill-label">Nous rejoindre</div>
+        <h2 class="section-title">Tu veux participer à l'<em>aventure</em> ?</h2>
+        <p>Pas besoin de parler russe parfaitement, ni de rien connaître à la culture slave. KRUJOK est avant tout un endroit où l'on se retrouve avec curiosité, bonne humeur et envie d'apprendre.</p>
+        <p>La cotisation annuelle est de seulement <strong>5€</strong> — pour toute une année d'activités, de rencontres et d'échanges !</p>
+        <div class="join-perks">
+          <div class="perk"><div class="perk-dot"></div>Accès à tous nos événements et cafés linguistiques</div>
+          <div class="perk"><div class="perk-dot"></div>Rencontres avec des étudiants francophones et russophones</div>
+          <div class="perk"><div class="perk-dot"></div>Aide et accueil si tu es nouvel·le étudiant·e à Strasbourg</div>
+          <div class="perk"><div class="perk-dot"></div>Participation à la vie et aux projets de l'association</div>
+          <div class="perk"><div class="perk-dot"></div>Cotisation annuelle : seulement 5 €</div>
+        </div>
+      </div>
+      <div class="join-form-wrap">
+        <div class="form-title">🌸 Rejoindre KRUJOK</div>
+        <div class="form-row">
+          <div class="fg"><label>Prénom *</label><input type="text" placeholder="Ton prénom" id="f-prenom"/></div>
+          <div class="fg"><label>Nom *</label><input type="text" placeholder="Ton nom" id="f-nom"/></div>
+        </div>
+        <div class="fg"><label>Email *</label><input type="email" placeholder="ton.email@etu.unistra.fr" id="f-email"/></div>
+        <div class="fg"><label>Filière / Formation</label><input type="text" placeholder="Ex : Master LLCE russe, Licence LEA…" id="f-filiere"/></div>
+        <div class="fg"><label>Pourquoi rejoindre KRUJOK ?</label><textarea placeholder="Dis-nous ce qui t'attire — en français ou en russe, les deux sont bienvenus !" id="f-why"></textarea></div>
+        <button class="btn-send" onclick="handleSubmit()">Envoyer ✦</button>
+        <div class="success" id="success-msg">✓ Bienvenue dans le cercle ! Добро пожаловать ! On te contacte très bientôt.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="contact-inner">
+      <div>
+        <div class="pill-label">Nous contacter</div>
+        <h2 class="section-title">Restons en <em>contact</em></h2>
+        <p class="subtitle">Une question, une idée, ou juste envie de dire bonjour ? On est là !</p>
+        <div class="contact-items">
+          <div class="ci">
+            <div class="ci-bubble" style="background:var(--rouge-doux)">✉️</div>
+            <div><div class="ci-lbl">Email</div><div class="ci-val"><a href="mailto:association@krujok.com">association@krujok.com</a></div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-bubble" style="background:var(--bleu-doux)">📸</div>
+            <div><div class="ci-lbl">Instagram</div><div class="ci-val">@krujok.strasbourg</div><div class="ci-note">Page en cours de création — bientôt disponible !</div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-bubble" style="background:#e8f5e9">📍</div>
+            <div><div class="ci-lbl">Siège social</div><div class="ci-val">Dép. d'études slaves, Bât. 4<br>22 rue René Descartes, 67000 Strasbourg</div></div>
+          </div>
+        </div>
+        <div class="assoc-info">
+          <div class="assoc-info-title">Infos association</div>
+          <div class="assoc-row">Statut <span>Association loi 1901</span></div>
+          <div class="assoc-row">Fondée <span>Avril 2026</span></div>
+          <div class="assoc-row">Cotisation <span>5 € / an</span></div>
+          <div class="assoc-row">AG ordinaire <span>Chaque année en janvier</span></div>
+          <div class="assoc-row">Durée <span>Illimitée</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-map">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Strasbourg_vue_a%C3%A9rienne-8.jpg/1280px-Strasbourg_vue_a%C3%A9rienne-8.jpg" alt="Strasbourg vue aérienne"/>
+        </div>
+        <div class="img-credit">Photo : Strasbourg vue aérienne — Wikimedia Commons (domaine public)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">KRUJOK ✦ STRASBOURG</div>
+  <div class="footer-tagline">Créer du lien. Partager la culture. Réunir les étudiants.</div>
+  <p>Association loi 1901 · Université de Strasbourg · Cercle culturel franco-russophone</p>
+  <p style="margin-top:0.4rem">Кружок — association@krujok.com</p>
+</footer>
+
+<script>
+function handleSubmit(){
+  const p=document.getElementById('f-prenom').value.trim();
+  const e=document.getElementById('f-email').value.trim();
+  if(!p||!e){alert('Merci de renseigner au moins ton prénom et ton email 😊');return;}
+  document.getElementById('success-msg').style.display='block';
+  const btn=document.querySelector('.btn-send');
+  btn.disabled=true;btn.textContent='Envoyé ✓';btn.style.background='#4caf50';
+}
+</script>
+</body>
+</html>
